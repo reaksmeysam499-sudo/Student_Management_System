@@ -2,24 +2,29 @@
     ViewData["Title"] = "Access Denied";
 }
 
-<div style="max-width: 600px; margin: 2rem auto;">
-    <h2>Access Denied (403)</h2>
-    <p>You do not have permission to access this page or resource.</p>
+<div class="card" style="max-width: 540px; margin: 2rem auto; text-align: center;">
+    <span class="badge" style="background:#fee2e2; color:#991b1b; margin-bottom: 0.75rem;">403 FORBIDDEN</span>
+    <h2>Access Denied</h2>
+    <p class="subtitle" style="margin: 0.5rem 0 1.5rem;">
+        Your account (<strong>@(User?.Identity?.Name ?? "Guest")</strong>) does not have permission to view this resource.
+    </p>
 
-    @if (User?.Identity?.IsAuthenticated == true)
-    {
-        <p>
-            Signed in as <strong>@User.Identity.Name</strong>.
-        </p>
-        <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
-            @Html.AntiForgeryToken()
-            <button type="submit">Log out</button>
-        </form>
-    }
-    else
-    {
-        <a asp-controller="Account" asp-action="Login">Go to Login</a>
-    }
-
-    <a asp-controller="Home" asp-action="Index" style="margin-left: 0.75rem;">Back to Home</a>
+    <div class="actions" style="justify-content: center;">
+        @if (User?.IsInRole("Admin") == true)
+        {
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-primary">Go to Admin Dashboard</a>
+        }
+        else if (User?.IsInRole("Teacher") == true)
+        {
+            <a asp-controller="Teacher" asp-action="Index" class="btn btn-primary">Go to Teacher Dashboard</a>
+        }
+        else if (User?.IsInRole("Student") == true)
+        {
+            <a asp-controller="Student" asp-action="Index" class="btn btn-primary">Go to Student Dashboard</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Sign In</a>
+        }
+    </div>
 </div>

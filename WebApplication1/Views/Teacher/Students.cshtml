@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "View Students";
+}
+
+<div class="card">
+    <div class="header-row">
+        <div>
+            <h2>Enrolled Students</h2>
+            <p class="subtitle">Signed in as <strong>@User?.Identity?.Name</strong> (read-only roster)</p>
+        </div>
+        <span class="badge badge-teacher">TEACHER • LIMITED ACCESS</span>
+    </div>
+
+    <div class="grid">
+        <div class="perm-box">
+            <h3>Sok Dara (STU-2026-001)</h3>
+            <p>CS-301: ASP.NET Core MVC • Active</p>
+        </div>
+        <div class="perm-box">
+            <h3>Chan Bopha (STU-2026-002)</h3>
+            <p>CS-301: ASP.NET Core MVC • Active</p>
+        </div>
+        <div class="perm-box">
+            <h3>Meas Vanna (STU-2026-003)</h3>
+            <p>CS-304: Database Systems • Active</p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a asp-controller="Teacher" asp-action="Index" class="btn btn-outline">← Back to Teacher Dashboard</a>
+    </div>
+</div>

@@ -2,22 +2,39 @@
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<div style="max-width: 720px; margin: 2rem auto;">
-    <h2>Admin Dashboard</h2>
-    <p>Signed in as <strong>@User?.Identity?.Name</strong> (ADMIN - FULL ACCESS).</p>
+<div class="card">
+    <div class="header-row">
+        <div>
+            <h2>Admin Dashboard</h2>
+            <p class="subtitle">Signed in as <strong>@User?.Identity?.Name</strong></p>
+        </div>
+        <span class="badge badge-admin">ADMIN • FULL ACCESS</span>
+    </div>
 
-    <ul>
-        <li>Manage Users</li>
-        <li>Create, edit, and delete Students</li>
-        <li>Manage Courses</li>
-        <li>View Reports</li>
-    </ul>
+    <div class="grid">
+        <a asp-controller="Admin" asp-action="Users" class="perm-box card-link">
+            <h3>Manage Users</h3>
+            <p>Create accounts and assign Admin, Teacher, or Student roles.</p>
+        </a>
 
-    <div style="margin-top: 1rem;">
-        <a asp-controller="Admin" asp-action="Manage">Manage Students (Policy)</a>
-        <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline; margin-left: 1rem;">
-            @Html.AntiForgeryToken()
-            <button type="submit">Log out</button>
-        </form>
+        <a asp-controller="Admin" asp-action="Manage" class="perm-box card-link">
+            <h3>Manage Students</h3>
+            <p>Create, edit, and remove student records in the system.</p>
+        </a>
+
+        <a asp-controller="Admin" asp-action="Courses" class="perm-box card-link">
+            <h3>Manage Courses</h3>
+            <p>Configure subjects, schedules, and class enrollments.</p>
+        </a>
+
+        <a asp-controller="Admin" asp-action="Reports" class="perm-box card-link">
+            <h3>View Reports</h3>
+            <p>Access academic summaries and system audit reports.</p>
+        </a>
+    </div>
+
+    <div class="actions">
+        <a asp-controller="Admin" asp-action="Manage" class="btn btn-primary">Manage Students (Policy)</a>
+        <a asp-controller="Teacher" asp-action="Index" class="btn btn-outline">Test Teacher Route</a>
     </div>
 </div>

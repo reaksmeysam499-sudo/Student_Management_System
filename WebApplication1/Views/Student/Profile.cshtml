@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Personal Profile";
+}
+
+<div class="card">
+    <div class="header-row">
+        <div>
+            <h2>Personal Profile</h2>
+            <p class="subtitle">Signed in as <strong>@User?.Identity?.Name</strong></p>
+        </div>
+        <span class="badge badge-student">STUDENT • BASIC ACCESS</span>
+    </div>
+
+    <div class="grid">
+        <div class="perm-box">
+            <h3>Student ID</h3>
+            <p>STU-2026-001</p>
+        </div>
+        <div class="perm-box">
+            <h3>Username</h3>
+            <p>@User?.Identity?.Name</p>
+        </div>
+        <div class="perm-box">
+            <h3>Enrollment Status</h3>
+            <p>Active — Semester 1</p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a asp-controller="Student" asp-action="Index" class="btn btn-outline">← Back to Student Dashboard</a>
+    </div>
+</div>

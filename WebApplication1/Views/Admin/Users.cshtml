@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<div class="card">
+    <div class="header-row">
+        <div>
+            <h2>Manage Users</h2>
+            <p class="subtitle">Signed in as <strong>@User?.Identity?.Name</strong></p>
+        </div>
+        <span class="badge badge-admin">ADMIN • FULL ACCESS</span>
+    </div>
+
+    <div class="grid">
+        <div class="perm-box">
+            <h3>admin</h3>
+            <p>Role: <strong>Admin</strong> • Claim: <code>Permission = Student.Manage</code></p>
+        </div>
+        <div class="perm-box">
+            <h3>teacher</h3>
+            <p>Role: <strong>Teacher</strong> • Claim: <code>Permission = Student.View</code></p>
+        </div>
+        <div class="perm-box">
+            <h3>student</h3>
+            <p>Role: <strong>Student</strong> • Claim: <code>Permission = Student.View</code></p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline">← Back to Admin Dashboard</a>
+    </div>
+</div>

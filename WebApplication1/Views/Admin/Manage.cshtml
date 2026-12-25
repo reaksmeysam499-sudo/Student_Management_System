@@ -2,21 +2,31 @@
     ViewData["Title"] = "Manage Students";
 }
 
-<div style="max-width: 720px; margin: 2rem auto;">
-    <h2>Manage Students</h2>
-    <p>Protected by the <strong>CanManageStudents</strong> policy (requires claim <code>Permission = Student.Manage</code>).</p>
+<div class="card">
+    <div class="header-row">
+        <div>
+            <h2>Manage Students</h2>
+            <p class="subtitle">Protected by policy <strong>CanManageStudents</strong> (<code>Permission = Student.Manage</code>)</p>
+        </div>
+        <span class="badge badge-admin">POLICY VERIFIED</span>
+    </div>
 
-    <ul>
-        <li>Add a new student</li>
-        <li>Update student details</li>
-        <li>Remove a student record</li>
-    </ul>
+    <div class="grid">
+        <div class="perm-box">
+            <h3>Add New Student</h3>
+            <p>Register a new student profile and assign a student ID.</p>
+        </div>
+        <div class="perm-box">
+            <h3>Update Student Info</h3>
+            <p>Edit contact details, class placement, and enrollment status.</p>
+        </div>
+        <div class="perm-box">
+            <h3>Delete Student</h3>
+            <p>Archive or permanently remove inactive student records.</p>
+        </div>
+    </div>
 
-    <div style="margin-top: 1rem;">
-        <a asp-controller="Admin" asp-action="Index">Back to Admin Dashboard</a>
-        <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline; margin-left: 1rem;">
-            @Html.AntiForgeryToken()
-            <button type="submit">Log out</button>
-        </form>
+    <div class="actions">
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline">← Back to Admin Dashboard</a>
     </div>
 </div>

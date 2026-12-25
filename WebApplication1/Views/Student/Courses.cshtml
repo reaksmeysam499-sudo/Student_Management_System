@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "My Courses";
+}
+
+<div class="card">
+    <div class="header-row">
+        <div>
+            <h2>Enrolled Courses</h2>
+            <p class="subtitle">Student: <strong>@User?.Identity?.Name</strong></p>
+        </div>
+        <span class="badge badge-student">STUDENT • BASIC ACCESS</span>
+    </div>
+
+    <div class="grid">
+        <div class="perm-box">
+            <h3>CS-301: ASP.NET Core MVC</h3>
+            <p>Mon / Wed • 08:00 – 09:30 • Room B204</p>
+        </div>
+        <div class="perm-box">
+            <h3>CS-304: Database Systems</h3>
+            <p>Tue / Thu • 10:00 – 11:30 • Room A102</p>
+        </div>
+        <div class="perm-box">
+            <h3>CS-310: Web Security</h3>
+            <p>Fri • 13:30 – 15:00 • Lab 3</p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a asp-controller="Student" asp-action="Index" class="btn btn-outline">← Back to Student Dashboard</a>
+    </div>
+</div>

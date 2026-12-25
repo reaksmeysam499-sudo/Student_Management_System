@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "My Grades";
+}
+
+<div class="card">
+    <div class="header-row">
+        <div>
+            <h2>My Grades</h2>
+            <p class="subtitle">Student: <strong>@User?.Identity?.Name</strong></p>
+        </div>
+        <span class="badge badge-student">STUDENT • BASIC ACCESS</span>
+    </div>
+
+    <div class="grid">
+        <div class="perm-box">
+            <h3>ASP.NET Core MVC</h3>
+            <p>Score: <strong>92 / 100 (A)</strong></p>
+        </div>
+        <div class="perm-box">
+            <h3>Database Systems</h3>
+            <p>Score: <strong>88 / 100 (B+)</strong></p>
+        </div>
+        <div class="perm-box">
+            <h3>Current GPA</h3>
+            <p><strong>3.65 / 4.00</strong></p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a asp-controller="Student" asp-action="Index" class="btn btn-outline">← Back to Student Dashboard</a>
+    </div>
+</div>

@@ -2,18 +2,31 @@
     ViewData["Title"] = "Teacher Dashboard";
 }
 
-<div style="max-width: 720px; margin: 2rem auto;">
-    <h2>Teacher Dashboard</h2>
-    <p>Signed in as <strong>@User?.Identity?.Name</strong> (TEACHER - LIMITED ACCESS).</p>
+<div class="card">
+    <div class="header-row">
+        <div>
+            <h2>Teacher Dashboard</h2>
+            <p class="subtitle">Signed in as <strong>@User?.Identity?.Name</strong></p>
+        </div>
+        <span class="badge badge-teacher">TEACHER • LIMITED ACCESS</span>
+    </div>
 
-    <ul>
-        <li>View Students</li>
-        <li>Enter and edit Grades</li>
-        <li>View Courses</li>
-    </ul>
+    <div class="grid">
+        <div class="perm-box">
+            <h3>View Students</h3>
+            <p>Browse enrolled student rosters (read-only access).</p>
+        </div>
+        <div class="perm-box">
+            <h3>Manage Grades</h3>
+            <p>Enter and update exam and coursework scores.</p>
+        </div>
+        <div class="perm-box">
+            <h3>View Courses</h3>
+            <p>Review assigned courses and class schedules.</p>
+        </div>
+    </div>
 
-    <form asp-controller="Account" asp-action="Logout" method="post" style="margin-top: 1rem;">
-        @Html.AntiForgeryToken()
-        <button type="submit">Log out</button>
-    </form>
+    <div class="actions">
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline">Test Admin Route (Should Deny)</a>
+    </div>
 </div>

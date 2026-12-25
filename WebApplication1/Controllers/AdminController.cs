@@ -10,4 +10,10 @@ public class AdminController : Controller
 
     [Authorize(Policy = "CanManageStudents")]
     public IActionResult Manage() => View();
+
+    public IActionResult Users() => View();
+
+    public IActionResult Courses() => View();
+
+    public IActionResult Reports() => View();
 }

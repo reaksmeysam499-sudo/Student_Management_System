@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "System Reports";
+}
+
+<div class="card">
+    <div class="header-row">
+        <div>
+            <h2>System &amp; Academic Reports</h2>
+            <p class="subtitle">Signed in as <strong>@User?.Identity?.Name</strong></p>
+        </div>
+        <span class="badge badge-admin">ADMIN • FULL ACCESS</span>
+    </div>
+
+    <div class="grid">
+        <div class="perm-box">
+            <h3>Total Active Users</h3>
+            <p><strong>3 Accounts</strong> (1 Admin, 1 Teacher, 1 Student)</p>
+        </div>
+        <div class="perm-box">
+            <h3>Active Courses</h3>
+            <p><strong>3 Courses</strong> • Semester 1, 2026</p>
+        </div>
+        <div class="perm-box">
+            <h3>Average GPA</h3>
+            <p><strong>3.42 / 4.00</strong> across all enrolled students</p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline">← Back to Admin Dashboard</a>
+    </div>
+</div>
