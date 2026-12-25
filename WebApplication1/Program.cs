@@ -15,7 +15,11 @@ builder.Services
         options.SlidingExpiration = true;
     });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("CanManageStudents", policy =>
+        policy.RequireClaim("Permission", "Student.Manage"));
+});
 
 var app = builder.Build();
 

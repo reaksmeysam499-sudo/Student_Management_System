@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div style="max-width: 720px; margin: 2rem auto;">
+    <h2>Student Dashboard</h2>
+    <p>Signed in as <strong>@User?.Identity?.Name</strong> (STUDENT - BASIC ACCESS).</p>
+
+    <ul>
+        <li>View personal profile</li>
+        <li>View own grades</li>
+        <li>View Courses</li>
+    </ul>
+
+    <form asp-controller="Account" asp-action="Logout" method="post" style="margin-top: 1rem;">
+        @Html.AntiForgeryToken()
+        <button type="submit">Log out</button>
+    </form>
+</div>

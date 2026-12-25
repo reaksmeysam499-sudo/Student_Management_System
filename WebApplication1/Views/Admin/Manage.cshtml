@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Manage Students";
+}
+
+<div style="max-width: 720px; margin: 2rem auto;">
+    <h2>Manage Students</h2>
+    <p>Protected by the <strong>CanManageStudents</strong> policy (requires claim <code>Permission = Student.Manage</code>).</p>
+
+    <ul>
+        <li>Add a new student</li>
+        <li>Update student details</li>
+        <li>Remove a student record</li>
+    </ul>
+
+    <div style="margin-top: 1rem;">
+        <a asp-controller="Admin" asp-action="Index">Back to Admin Dashboard</a>
+        <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline; margin-left: 1rem;">
+            @Html.AntiForgeryToken()
+            <button type="submit">Log out</button>
+        </form>
+    </div>
+</div>

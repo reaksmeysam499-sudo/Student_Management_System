@@ -7,4 +7,7 @@ namespace StudentManagementSystem.Controllers;
 public class AdminController : Controller
 {
     public IActionResult Index() => View();
+
+    [Authorize(Policy = "CanManageStudents")]
+    public IActionResult Manage() => View();
 }
